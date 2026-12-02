@@ -1,0 +1,22 @@
+{
+  "actor": "hachimi/pdf-to-markdown-rag-extractor",
+  "actor_url": "https://apify.com/hachimi/pdf-to-markdown-rag-extractor",
+  "example_task_url": "https://apify.com/hachimi/pdf-to-markdown-rag-extractor/examples/pdf-to-markdown-rag-extractor-task",
+  "source_rights": "Original synthetic fixtures, no external copyrighted PDFs or third-party data.",
+  "scope": "Born-digital native PDFs only (no OCR, no LLM calls, zero AGPL dependencies).",
+  "results": {
+    "documents_submitted": 20,
+    "unique_byte_streams": 19,
+    "ruled_tables_evaluated": 13,
+    "normalized_cells_exact_match": "335/335 (100.0%)",
+    "numeric_cell_errors": "0/218",
+    "expected_text_parts_in_order": "378/378",
+    "tokenizer": "cl100k_base",
+    "chunk_token_ceiling": 512,
+    "max_observed_chunk_tokens": 512,
+    "token_limit_breaches": 0,
+    "ppe_billing_parity": "23/23 native pages billed; 0 charges for scanned/blank/encrypted/invalid/duplicate PDFs",
+    "warm_latency_p50_ms": 9.646,
+    "warm_latency_p95_ms": 1748.07
+  }
+}

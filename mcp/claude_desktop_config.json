@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "apify-pdf-rag-extractor": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?tools=actors%2Cdocs%2Chachimi%2Fpdf-to-markdown-rag-extractor",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}
