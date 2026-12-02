@@ -30,6 +30,23 @@ Full machine-readable summary: [`benchmarks/summary_20pdf.json`](./benchmarks/su
 
 *Note: Benchmark corpus consists of original synthetic financial, multi-column, datasheet, Unicode, and adversarial edge-case PDFs. Native text PDFs only; image-only scans require an upstream OCR step.*
 
+## Reproducible Head-to-Head Benchmark (`pypdf` Baseline vs. Structured Extraction)
+
+Run the self-contained fixture generator and naive-extractor benchmark locally in under 5 seconds (generates 3 original synthetic PDFs: ruled financial grid with `($1,240.50)`, 2-column analyst brief, and borderless three-line financial table):
+
+```bash
+pip install -r benchmarks/requirements.txt
+python benchmarks/repro_naive_vs_structured.py --write-report benchmarks/NAIVE_BASELINE_REPORT.md
+
+# Optional: include live side-by-side Apify Actor results via base64 upload
+export APIFY_TOKEN="your_token"
+python benchmarks/repro_naive_vs_structured.py --run-apify
+```
+
+Latest measured `pypdf 7.2.0` baseline excerpts (`0/2` Markdown tables preserved, `0/2` parenthesized negatives typed, `3/3` two-column lines interleaved, `0` RAG chunks): [`benchmarks/NAIVE_BASELINE_REPORT.md`](./benchmarks/NAIVE_BASELINE_REPORT.md).
+
+> **Need 100% air-gapped local execution on Windows (zero cloud upload)?** See the standalone zero-Python offline desktop edition: [DocGrid Local (`docgrid-local-free-trial`)](https://github.com/KouchaOguri/docgrid-local-free-trial).
+
 ## 1. Connect to Claude Desktop / Cursor (MCP)
 
 See [`mcp/claude_desktop_config.json`](./mcp/claude_desktop_config.json):
